@@ -1,0 +1,11 @@
+[
+  {
+    "chave": "visitante-profundezas",
+    "nome": "Visitante das Profundezas",
+    "rankMotor": "S",
+    "nivel": 60,
+    "ataqueBase": 713,
+    "tipoStatusSecundario": "Taxa Crítica",
+    "valorStatusSecundario": 24.0
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "nome": "Ellen Joe",
+    "faccao": "Victoria Housekeeping Co.",
+    "elemento": "Gelo",
+    "classe": "Atacante",
+    "rankAgente": "S",
+    "nivel": 60,
+    "habilidadePrincipal": 6,
+    "ataqueBasico": 12,
+    "esquiva": 9,
+    "ataqueAssistencia": 9,
+    "ataqueEspecial": 11,
+    "ataqueCadeia": 11,
+    "motorWChave": "visitante-profundezas",
+    "discoChaves": ["mediano-pos1", "mediano-pos2", "mediano-pos3", "mediano-pos4", "mediano-pos5", "mediano-pos6"]
+  },
+  {
+    "nome": "Nina",
+    "faccao": "Vento Doce",
+    "elemento": "Gelo",
+    "classe": "Suporte",
+    "rankAgente": "A",
+    "nivel": 1,
+    "habilidadePrincipal": 0,
+    "ataqueBasico": 1,
+    "motorWChave": null,
+    "discoChaves": null
+  },
+  {
+    "nome": "Grace",
+    "faccao": "Setor 6",
+    "elemento": "Eletrico",
+    "classe": "Ataque",
+    "rankAgente": "A",
+    "nivel": 1,
+    "habilidadePrincipal": 0,
+    "ataqueBasico": 1,
+    "motorWChave": null,
+    "discoChaves": null
+  }
+]

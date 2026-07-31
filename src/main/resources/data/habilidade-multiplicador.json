@@ -1,0 +1,6 @@
+[
+  { "nomeAgente": "Ellen Joe", "tipoHabilidade": "Ataque Basico", "nivel": 1, "multiplicadorDanoPorcento": 153.5 },
+  { "nomeAgente": "Ellen Joe", "tipoHabilidade": "Ataque Basico", "nivel": 12, "multiplicadorDanoPorcento": 365.1 },
+  { "nomeAgente": "Nina", "tipoHabilidade": "Ataque Basico", "nivel": 1, "multiplicadorDanoPorcento": 320.0 },
+  { "nomeAgente": "Grace", "tipoHabilidade": "Ataque Basico", "nivel": 1, "multiplicadorDanoPorcento": 340.0 }
+]

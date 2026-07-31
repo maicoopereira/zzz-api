@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZZZ — Build de Equipes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <p class="eyebrow">Terminal de Operador &middot; Registro de Esquadrões</p>
+            <h1>Build de Equipes</h1>
+            <p class="lede">Escale 3 agentes, confirme a ressonância elemental e leia o dano esperado antes de ir a campo.</p>
+        </header>
+
+        <div class="layout">
+            <aside class="rail" aria-label="Montar equipe">
+                <h2 class="panel-title">Escalação</h2>
+                <p class="panel-hint">Selecione exatamente 3 agentes <span id="pickCount" class="pick-count">0/3</span></p>
+
+                <div id="roster" class="roster" role="group" aria-label="Agentes disponíveis"></div>
+
+                <label class="field">
+                    <span>Nome do esquadrão</span>
+                    <input type="text" id="nomeEquipe" placeholder="Ex.: Vanguarda de Gelo" autocomplete="off">
+                </label>
+
+                <button id="btnCriarEquipe" class="btn btn-primary" type="button" disabled>Montar equipe</button>
+                <p id="mensagemCriar" class="feedback" role="status" aria-live="polite"></p>
+            </aside>
+
+            <main class="feed" aria-label="Esquadrões registrados">
+                <h2 class="panel-title">Esquadrões</h2>
+                <div id="equipes" class="squad-list"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

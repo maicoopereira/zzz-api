@@ -1,10 +1,24 @@
 package com.maico.zzz_api;
 
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.maico.zzz_api.model.*;
 import com.maico.zzz_api.repository.*;
+import com.maico.zzz_api.seed.*;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Popula o H2 no boot lendo os dicionários e o elenco de exemplo de
+ * src/main/resources/data/*.json, em vez de montar as entidades hardcoded em Java.
+ * Isso permite editar/ampliar os dados do jogo sem tocar em código.
+ */
 @Component
 public class DataInitializer implements CommandLineRunner {
 
@@ -14,147 +28,128 @@ public class DataInitializer implements CommandLineRunner {
     private final AgenteBaseStatusRepository baseStatusRepo;
     private final HabilidadeMultiplicadorRepository habMultiRepo;
     private final ConjuntoDiscoRepository conjuntoDiscoRepo;
+    private final ObjectMapper objectMapper;
 
     public DataInitializer(AgenteRepository a, DiscoRepository d, MotorWRepository m, AgenteBaseStatusRepository bs,
-                            HabilidadeMultiplicadorRepository hm, ConjuntoDiscoRepository cd) {
+                            HabilidadeMultiplicadorRepository hm, ConjuntoDiscoRepository cd, ObjectMapper objectMapper) {
         this.agenteRepo = a;
         this.discoRepo = d;
         this.motorRepo = m;
         this.baseStatusRepo = bs;
         this.habMultiRepo = hm;
         this.conjuntoDiscoRepo = cd;
+        this.objectMapper = objectMapper;
     }
 
     @Override
-    public void run(String... args) {
-        // --- DICIONÁRIOS DO JOGO (Valores Base da Ellen Joe) ---
-        // Nível 1
-        AgenteBaseStatus lvl1 = new AgenteBaseStatus();
-        lvl1.setNomeAgente("Ellen Joe"); lvl1.setNivel(1); lvl1.setPvBase(611); lvl1.setAtqBase(113); lvl1.setDefBase(49);
-        baseStatusRepo.save(lvl1);
-
-        // Nível 60
-        AgenteBaseStatus lvl60 = new AgenteBaseStatus();
-        lvl60.setNomeAgente("Ellen Joe"); lvl60.setNivel(60); lvl60.setPvBase(7628); lvl60.setAtqBase(858); lvl60.setDefBase(616);
-        baseStatusRepo.save(lvl60);
-
-        // Multiplicador de Ataque Básico (Flash Freeze Trimming)
-        HabilidadeMultiplicador atqBasicoLvl1 = new HabilidadeMultiplicador();
-        atqBasicoLvl1.setNomeAgente("Ellen Joe"); atqBasicoLvl1.setTipoHabilidade("Ataque Basico"); atqBasicoLvl1.setNivel(1); atqBasicoLvl1.setMultiplicadorDanoPorcento(153.5);
-        habMultiRepo.save(atqBasicoLvl1);
-
-        HabilidadeMultiplicador atqBasicoLvl12 = new HabilidadeMultiplicador();
-        atqBasicoLvl12.setNomeAgente("Ellen Joe"); atqBasicoLvl12.setTipoHabilidade("Ataque Basico"); atqBasicoLvl12.setNivel(12); atqBasicoLvl12.setMultiplicadorDanoPorcento(365.1);
-        habMultiRepo.save(atqBasicoLvl12);
-
-        // --- DICIONÁRIO DE BÔNUS DE CONJUNTO DE DISCOS ---
-        // Simplificação: bônus condicionais/proc do jogo são aproximados a uma contribuição fixa.
-        ConjuntoDisco woodpeckerElectro = new ConjuntoDisco();
-        woodpeckerElectro.setNome("Woodpecker Electro");
-        woodpeckerElectro.setTipoBonus2Peca("ATQ%"); woodpeckerElectro.setValorBonus2Peca(10.0); woodpeckerElectro.setDescricao2Peca("+10% ATQ");
-        woodpeckerElectro.setTipoBonus4Peca("Dano Elemental"); woodpeckerElectro.setValorBonus4Peca(10.0); woodpeckerElectro.setDescricao4Peca("+10% Dano Elemental (simplificação de bônus condicional)");
-        conjuntoDiscoRepo.save(woodpeckerElectro);
-
-        ConjuntoDisco pufferElectro = new ConjuntoDisco();
-        pufferElectro.setNome("Puffer Electro");
-        pufferElectro.setTipoBonus2Peca("Taxa Crítica"); pufferElectro.setValorBonus2Peca(8.0); pufferElectro.setDescricao2Peca("+8% Taxa Crítica");
-        pufferElectro.setTipoBonus4Peca("Dano Crítico"); pufferElectro.setValorBonus4Peca(15.0); pufferElectro.setDescricao4Peca("+15% Dano Crítico (simplificação de bônus condicional)");
-        conjuntoDiscoRepo.save(pufferElectro);
-
-        // --- DADOS DO JOGADOR ---
-        MotorW motor = new MotorW();
-        motor.setNome("Visitante das Profundezas"); motor.setRankMotor("S"); motor.setNivel(60);
-        motor.setAtaqueBase(713); motor.setTipoStatusSecundario("Taxa Crítica"); motor.setValorStatusSecundario(24.0);
-        motor = motorRepo.save(motor);
-
-        // --- INVENTÁRIO DE DISCOS ---
-        // Para cada posição (1-6): um Disco "mediano" (Woodpecker Electro, com stats
-        // desperdiçados em PV%/DEF%/Impacto/Perfuração, que não entram na fórmula de dano)
-        // e um Disco "melhor" (Puffer Electro, concentrado em ATQ/Crítico), deixado solto
-        // no inventário para o otimizador encontrar.
-        Disco medianoPos1 = criarDisco("Woodpecker Electro", 1, "PV", 2200.0,
-                sub("ATQ%", 3.0, 1), sub("Taxa Crítica", 2.4, 0), sub("Dano Crítico", 4.8, 1), sub("Perfuração", 9.0, 0));
-        Disco melhorPos1 = criarDisco("Puffer Electro", 1, "PV", 2200.0,
-                sub("ATQ%", 6.0, 2), sub("Taxa Crítica", 4.8, 2), sub("Dano Crítico", 4.8, 1), sub("ATQ", 19.0, 0));
-
-        Disco medianoPos2 = criarDisco("Woodpecker Electro", 2, "ATQ%", 30.0,
-                sub("PV%", 3.0, 0), sub("DEF%", 3.0, 0), sub("Taxa Crítica", 2.4, 0), sub("Impacto", 6.0, 0));
-        Disco melhorPos2 = criarDisco("Puffer Electro", 2, "ATQ%", 30.0,
-                sub("Taxa Crítica", 7.2, 3), sub("Dano Crítico", 9.6, 2), sub("ATQ%", 3.0, 0), sub("Perfuração", 9.0, 0));
-
-        Disco medianoPos3 = criarDisco("Woodpecker Electro", 3, "DEF%", 30.0,
-                sub("ATQ", 19.0, 0), sub("Taxa Crítica", 2.4, 0), sub("Dano Crítico", 4.8, 1), sub("PV%", 3.0, 0));
-        Disco melhorPos3 = criarDisco("Puffer Electro", 3, "DEF%", 30.0,
-                sub("ATQ%", 6.0, 2), sub("Taxa Crítica", 4.8, 2), sub("Dano Crítico", 9.6, 2), sub("ATQ", 19.0, 0));
-
-        Disco medianoPos4 = criarDisco("Woodpecker Electro", 4, "Taxa Crítica", 12.0,
-                sub("ATQ%", 3.0, 0), sub("Dano Crítico", 4.8, 1), sub("PV%", 3.0, 0), sub("Impacto", 6.0, 0));
-        Disco melhorPos4 = criarDisco("Puffer Electro", 4, "Dano Crítico", 24.0,
-                sub("ATQ%", 6.0, 2), sub("Taxa Crítica", 4.8, 2), sub("ATQ", 19.0, 0), sub("Perfuração", 9.0, 0));
-
-        Disco medianoPos5 = criarDisco("Woodpecker Electro", 5, "Dano Elemental", 18.0,
-                sub("ATQ%", 3.0, 0), sub("Taxa Crítica", 2.4, 0), sub("PV%", 3.0, 0), sub("DEF%", 3.0, 0));
-        Disco melhorPos5 = criarDisco("Puffer Electro", 5, "Dano Elemental", 18.0,
-                sub("Taxa Crítica", 7.2, 3), sub("Dano Crítico", 9.6, 2), sub("ATQ%", 3.0, 0), sub("ATQ", 19.0, 0));
-
-        Disco medianoPos6 = criarDisco("Woodpecker Electro", 6, "ATQ%", 30.0,
-                sub("PV%", 3.0, 0), sub("DEF%", 3.0, 0), sub("Taxa Crítica", 2.4, 0), sub("Impacto", 6.0, 0));
-        Disco melhorPos6 = criarDisco("Puffer Electro", 6, "ATQ%", 30.0,
-                sub("Taxa Crítica", 4.8, 2), sub("Dano Crítico", 9.6, 2), sub("ATQ%", 3.0, 0), sub("Perfuração", 9.0, 0));
-
-        for (Disco d : new Disco[]{medianoPos1, melhorPos1, medianoPos2, melhorPos2, medianoPos3, melhorPos3,
-                medianoPos4, melhorPos4, medianoPos5, melhorPos5, medianoPos6, melhorPos6}) {
-            discoRepo.save(d);
+    public void run(String... args) throws IOException {
+        for (SeedAgenteBaseStatus seed : ler("data/agente-base-status.json", new TypeReference<List<SeedAgenteBaseStatus>>() {})) {
+            AgenteBaseStatus status = new AgenteBaseStatus();
+            status.setNomeAgente(seed.getNomeAgente());
+            status.setNivel(seed.getNivel());
+            status.setPvBase(seed.getPvBase());
+            status.setAtqBase(seed.getAtqBase());
+            status.setDefBase(seed.getDefBase());
+            baseStatusRepo.save(status);
         }
 
-        Agente ellen = new Agente();
-        ellen.setNome("Ellen Joe");
-        ellen.setFaccao("Victoria Housekeeping Co.");
-        ellen.setElemento("Gelo");
-        ellen.setClasse("Atacante");
-        ellen.setRankAgente("S");
-        ellen.setNivel(60); // O nível vai puxar os stats base de 7628 PV / 858 ATQ
+        for (SeedHabilidadeMultiplicador seed : ler("data/habilidade-multiplicador.json", new TypeReference<List<SeedHabilidadeMultiplicador>>() {})) {
+            HabilidadeMultiplicador multiplicador = new HabilidadeMultiplicador();
+            multiplicador.setNomeAgente(seed.getNomeAgente());
+            multiplicador.setTipoHabilidade(seed.getTipoHabilidade());
+            multiplicador.setNivel(seed.getNivel());
+            multiplicador.setMultiplicadorDanoPorcento(seed.getMultiplicadorDanoPorcento());
+            habMultiRepo.save(multiplicador);
+        }
 
-        Habilidades habs = new Habilidades();
-        habs.setHabilidadePrincipal(6);
-        habs.setAtaqueBasico(12); // O nível 12 vai puxar o multiplicador de 365.1%
-        habs.setEsquiva(9);
-        habs.setAtaqueAssistencia(9);
-        habs.setAtaqueEspecial(11);
-        habs.setAtaqueCadeia(11);
-        ellen.setHabilidades(habs);
+        for (SeedConjuntoDisco seed : ler("data/conjuntos-disco.json", new TypeReference<List<SeedConjuntoDisco>>() {})) {
+            ConjuntoDisco conjunto = new ConjuntoDisco();
+            conjunto.setNome(seed.getNome());
+            conjunto.setTipoBonus2Peca(seed.getTipoBonus2Peca());
+            conjunto.setValorBonus2Peca(seed.getValorBonus2Peca());
+            conjunto.setDescricao2Peca(seed.getDescricao2Peca());
+            conjunto.setTipoBonus4Peca(seed.getTipoBonus4Peca());
+            conjunto.setValorBonus4Peca(seed.getValorBonus4Peca());
+            conjunto.setDescricao4Peca(seed.getDescricao4Peca());
+            conjuntoDiscoRepo.save(conjunto);
+        }
 
-        ellen.setMotorW(motor);
+        Map<String, MotorW> motoresPorChave = new HashMap<>();
+        for (SeedMotorW seed : ler("data/motores-w.json", new TypeReference<List<SeedMotorW>>() {})) {
+            MotorW motor = new MotorW();
+            motor.setNome(seed.getNome());
+            motor.setRankMotor(seed.getRankMotor());
+            motor.setNivel(seed.getNivel());
+            motor.setAtaqueBase(seed.getAtaqueBase());
+            motor.setTipoStatusSecundario(seed.getTipoStatusSecundario());
+            motor.setValorStatusSecundario(seed.getValorStatusSecundario());
+            motoresPorChave.put(seed.getChave(), motorRepo.save(motor));
+        }
 
-        // Build inicial deliberadamente mediana — o otimizador deve achar os discos
-        // "melhor*" (Puffer Electro) que ficam soltos no inventário.
-        ellen.setDisco1(medianoPos1);
-        ellen.setDisco2(medianoPos2);
-        ellen.setDisco3(medianoPos3);
-        ellen.setDisco4(medianoPos4);
-        ellen.setDisco5(medianoPos5);
-        ellen.setDisco6(medianoPos6);
+        Map<String, Disco> discosPorChave = new HashMap<>();
+        for (SeedDisco seed : ler("data/discos.json", new TypeReference<List<SeedDisco>>() {})) {
+            Disco disco = new Disco();
+            disco.setNomeConjunto(seed.getNomeConjunto());
+            disco.setPosicao(seed.getPosicao());
+            disco.setRankDisco(seed.getRankDisco());
+            disco.setNivel(seed.getNivel());
+            disco.setTipoStatusPrincipal(seed.getTipoStatusPrincipal());
+            disco.setValorStatusPrincipal(seed.getValorStatusPrincipal());
+            disco.setSubStatus1(paraSubStatus(seed.getSubStatus1()));
+            disco.setSubStatus2(paraSubStatus(seed.getSubStatus2()));
+            disco.setSubStatus3(paraSubStatus(seed.getSubStatus3()));
+            disco.setSubStatus4(paraSubStatus(seed.getSubStatus4()));
+            discosPorChave.put(seed.getChave(), discoRepo.save(disco));
+        }
 
-        agenteRepo.save(ellen);
+        for (SeedAgente seed : ler("data/agentes.json", new TypeReference<List<SeedAgente>>() {})) {
+            Agente agente = new Agente();
+            agente.setNome(seed.getNome());
+            agente.setFaccao(seed.getFaccao());
+            agente.setElemento(seed.getElemento());
+            agente.setClasse(seed.getClasse());
+            agente.setRankAgente(seed.getRankAgente());
+            agente.setNivel(seed.getNivel());
+
+            Habilidades habilidades = new Habilidades();
+            habilidades.setHabilidadePrincipal(seed.getHabilidadePrincipal());
+            habilidades.setAtaqueBasico(seed.getAtaqueBasico());
+            habilidades.setEsquiva(seed.getEsquiva());
+            habilidades.setAtaqueAssistencia(seed.getAtaqueAssistencia());
+            habilidades.setAtaqueEspecial(seed.getAtaqueEspecial());
+            habilidades.setAtaqueCadeia(seed.getAtaqueCadeia());
+            agente.setHabilidades(habilidades);
+
+            if (seed.getMotorWChave() != null) {
+                agente.setMotorW(motoresPorChave.get(seed.getMotorWChave()));
+            }
+
+            List<String> discoChaves = seed.getDiscoChaves();
+            if (discoChaves != null) {
+                Disco[] discos = new Disco[6];
+                for (int i = 0; i < discoChaves.size() && i < 6; i++) {
+                    discos[i] = discosPorChave.get(discoChaves.get(i));
+                }
+                agente.setDisco1(discos[0]);
+                agente.setDisco2(discos[1]);
+                agente.setDisco3(discos[2]);
+                agente.setDisco4(discos[3]);
+                agente.setDisco5(discos[4]);
+                agente.setDisco6(discos[5]);
+            }
+
+            agenteRepo.save(agente);
+        }
     }
 
-    private Disco criarDisco(String nomeConjunto, int posicao, String tipoPrincipal, double valorPrincipal,
-                              SubStatus s1, SubStatus s2, SubStatus s3, SubStatus s4) {
-        Disco disco = new Disco();
-        disco.setNomeConjunto(nomeConjunto);
-        disco.setPosicao(posicao);
-        disco.setRankDisco("S");
-        disco.setNivel(15);
-        disco.setTipoStatusPrincipal(tipoPrincipal);
-        disco.setValorStatusPrincipal(valorPrincipal);
-        disco.setSubStatus1(s1);
-        disco.setSubStatus2(s2);
-        disco.setSubStatus3(s3);
-        disco.setSubStatus4(s4);
-        return disco;
+    private SubStatus paraSubStatus(SeedSubStatus seed) {
+        if (seed == null) return null;
+        return new SubStatus(seed.getTipo(), seed.getValor(), seed.getUpgrades());
     }
 
-    private SubStatus sub(String tipo, double valor, int upgrades) {
-        return new SubStatus(tipo, valor, upgrades);
+    private <T> List<T> ler(String caminhoClasspath, TypeReference<List<T>> tipo) throws IOException {
+        try (var entrada = new ClassPathResource(caminhoClasspath).getInputStream()) {
+            return objectMapper.readValue(entrada, tipo);
+        }
     }
 }

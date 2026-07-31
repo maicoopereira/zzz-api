@@ -1,0 +1,6 @@
+[
+  { "nomeAgente": "Ellen Joe", "nivel": 1, "pvBase": 611, "atqBase": 113, "defBase": 49 },
+  { "nomeAgente": "Ellen Joe", "nivel": 60, "pvBase": 7628, "atqBase": 858, "defBase": 616 },
+  { "nomeAgente": "Nina", "nivel": 1, "pvBase": 550, "atqBase": 95, "defBase": 45 },
+  { "nomeAgente": "Grace", "nivel": 1, "pvBase": 600, "atqBase": 105, "defBase": 50 }
+]

@@ -1,0 +1,263 @@
+[
+  {
+    "nome": "Astral Voice",
+    "tipoBonus2Peca": "ATQ%",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% ATQ",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 24.0,
+    "descricao4Peca": "Até +24% de DMG com pilha máxima de Astral (requer Assistência Rápida frequente) — simplificação, valor no teto"
+  },
+  {
+    "nome": "Swing Jazz",
+    "tipoBonus2Peca": "Recuperação de Energia",
+    "valorBonus2Peca": 20.0,
+    "descricao2Peca": "+20% Recuperação de Energia",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 15.0,
+    "descricao4Peca": "+15% de DMG para o time por 12s ao usar Ataque em Cadeia ou Definitiva — simplificação"
+  },
+  {
+    "nome": "Proto Punk",
+    "tipoBonus2Peca": null,
+    "valorBonus2Peca": null,
+    "descricao2Peca": "+15% no efeito de escudo do portador (sem stat equivalente na fórmula atual)",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 15.0,
+    "descricao4Peca": "+15% de DMG para o time por 10s ao ativar Assistência Defensiva/Evasiva — simplificação"
+  },
+  {
+    "nome": "Moonlight Lullaby",
+    "tipoBonus2Peca": "Recuperação de Energia",
+    "valorBonus2Peca": 20.0,
+    "descricao2Peca": "+20% Recuperação de Energia",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 18.0,
+    "descricao4Peca": "+18% de DMG para o time por 25s quando um Suporte usa EX Especial ou Definitiva — simplificação"
+  },
+  {
+    "nome": "Bunny In Wonderland",
+    "tipoBonus2Peca": "PV%",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% PV",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 18.0,
+    "descricao4Peca": "+6% de DMG para o time por pilha (até 3, 25s) em Agentes de Defesa — simplificação, valor no teto"
+  },
+  {
+    "nome": "Shockstar Disco",
+    "tipoBonus2Peca": "Impacto",
+    "valorBonus2Peca": 6.0,
+    "descricao2Peca": "+6% Impacto",
+    "tipoBonus4Peca": null,
+    "valorBonus4Peca": null,
+    "descricao4Peca": "Ataque Básico/Investida/Contra-ataque de Esquiva causam +20% de Atordoamento no alvo principal (sem stat equivalente na fórmula atual)"
+  },
+  {
+    "nome": "King of the Summit",
+    "tipoBonus2Peca": null,
+    "valorBonus2Peca": null,
+    "descricao2Peca": "+6% Atordoamento (sem stat equivalente na fórmula atual)",
+    "tipoBonus4Peca": "Dano Crítico",
+    "valorBonus4Peca": 30.0,
+    "descricao4Peca": "+30% Dano Crítico total (Agente de Estuporo usando EX/Cadeia, com Taxa Crítica >= 50%) — simplificação"
+  },
+  {
+    "nome": "Freedom Blues",
+    "tipoBonus2Peca": "Proficiência de Anomalia",
+    "valorBonus2Peca": 30.0,
+    "descricao2Peca": "+30 Proficiência de Anomalia",
+    "tipoBonus4Peca": null,
+    "valorBonus4Peca": null,
+    "descricao4Peca": "Reduz RES de acúmulo de Anomalia do alvo em 20% por 8s ao acertar EX Especial (efeito no inimigo, não no portador)"
+  },
+  {
+    "nome": "Hormone Punk",
+    "tipoBonus2Peca": "ATQ%",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% ATQ",
+    "tipoBonus4Peca": "ATQ%",
+    "valorBonus4Peca": 25.0,
+    "descricao4Peca": "+25% ATQ por 10s ao entrar em combate ou trocar para o portador (recarrega a cada 20s) — simplificação"
+  },
+  {
+    "nome": "Woodpecker Electro",
+    "tipoBonus2Peca": "Taxa Crítica",
+    "valorBonus2Peca": 8.0,
+    "descricao2Peca": "+8% Taxa Crítica",
+    "tipoBonus4Peca": "ATQ%",
+    "valorBonus4Peca": 9.0,
+    "descricao4Peca": "+9% ATQ por 6s ao acertar crítico com Básico/Contra-ataque de Esquiva/EX — simplificação (efeitos podem empilhar)"
+  },
+  {
+    "nome": "Soul Rock",
+    "tipoBonus2Peca": "DEF%",
+    "valorBonus2Peca": 16.0,
+    "descricao2Peca": "+16% DEF",
+    "tipoBonus4Peca": null,
+    "valorBonus4Peca": null,
+    "descricao4Peca": "Reduz 40% do dano recebido por 2.5s ao levar um golpe (recarrega a cada 15s) — sobrevivência, sem stat equivalente na fórmula atual"
+  },
+  {
+    "nome": "Puffer Electro",
+    "tipoBonus2Peca": "Taxa de Perfuração",
+    "valorBonus2Peca": 8.0,
+    "descricao2Peca": "+8% Taxa de Perfuração (PEN Ratio)",
+    "tipoBonus4Peca": "ATQ%",
+    "valorBonus4Peca": 15.0,
+    "descricao4Peca": "+15% ATQ por 12s ao usar Definitiva (Dano de Definitiva também +20%, não representado) — simplificação"
+  },
+  {
+    "nome": "Inferno Metal",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Fogo",
+    "tipoBonus4Peca": "Taxa Crítica",
+    "valorBonus4Peca": 28.0,
+    "descricao4Peca": "+28% Taxa Crítica por 8s ao acertar inimigo Queimando — simplificação"
+  },
+  {
+    "nome": "Polar Metal",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Gelo",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 40.0,
+    "descricao4Peca": "+20% DMG de Ataque Básico/Investida, +20% adicional quando o time aplica Congelar/Shatter — simplificação, valor no teto, só se aplica a Básico/Investida"
+  },
+  {
+    "nome": "Chaotic Metal",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Éter",
+    "tipoBonus4Peca": "Dano Crítico",
+    "valorBonus4Peca": 53.0,
+    "descricao4Peca": "+20% Dano Crítico base, +33% adicional acumulando com Corrupção (6 pilhas de 5.5%) — simplificação, valor no teto"
+  },
+  {
+    "nome": "Fanged Metal",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano Físico",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 35.0,
+    "descricao4Peca": "+35% de DMG ao alvo por 12s quando o time aplica Assalto — simplificação"
+  },
+  {
+    "nome": "Thunder Metal",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano Elétrico",
+    "tipoBonus4Peca": "ATQ%",
+    "valorBonus4Peca": 28.0,
+    "descricao4Peca": "+28% ATQ enquanto algum inimigo em combate estiver Chocado — simplificação"
+  },
+  {
+    "nome": "Branch & Blade Song",
+    "tipoBonus2Peca": "Dano Crítico",
+    "valorBonus2Peca": 16.0,
+    "descricao2Peca": "+16% Dano Crítico",
+    "tipoBonus4Peca": "Dano Crítico",
+    "valorBonus4Peca": 30.0,
+    "descricao4Peca": "+30% Dano Crítico com Maestria de Anomalia >= 115 (+12% Taxa Crítica ao aplicar Congelar/Shatter, não representado) — simplificação"
+  },
+  {
+    "nome": "Shadow Harmony",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 15.0,
+    "descricao2Peca": "+15% DMG de Aftershock e Investida",
+    "tipoBonus4Peca": "ATQ%",
+    "valorBonus4Peca": 12.0,
+    "descricao4Peca": "+12% ATQ e +12% Taxa Crítica (não representada) em pilha máxima (3x) ao acertar com Aftershock/Investida do próprio atributo — simplificação"
+  },
+  {
+    "nome": "Yunkui Tales",
+    "tipoBonus2Peca": "PV%",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% PV",
+    "tipoBonus4Peca": "Taxa Crítica",
+    "valorBonus4Peca": 12.0,
+    "descricao4Peca": "+12% Taxa Crítica e +10% de Dano Cru (não representado) em pilha máxima (3x) ao usar EX/Cadeia/Definitiva — simplificação"
+  },
+  {
+    "nome": "Dawn's Bloom",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 15.0,
+    "descricao2Peca": "+15% DMG de Ataque Básico",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 20.0,
+    "descricao4Peca": "+20% DMG de Ataque Básico adicional por 25s ao usar EX/Definitiva (Atacantes) — simplificação, total com 2PC pode chegar a 55%"
+  },
+  {
+    "nome": "White Watter Ballad",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano Físico",
+    "tipoBonus4Peca": "Taxa Crítica",
+    "valorBonus4Peca": 20.0,
+    "descricao4Peca": "+20% Taxa Crítica e +10% ATQ dentro/próximo ao Véu Etéreo (função completa hoje só num agente específico) — simplificação"
+  },
+  {
+    "nome": "Chaos Jazz",
+    "tipoBonus2Peca": "Proficiência de Anomalia",
+    "valorBonus2Peca": 30.0,
+    "descricao2Peca": "+30 Proficiência de Anomalia",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 15.0,
+    "descricao4Peca": "+15% Dano de Fogo/Elétrico; +20% DMG de EX/Assistência fora de campo — simplificação, valor do bônus de atributo"
+  },
+  {
+    "nome": "Phaethon Melody",
+    "tipoBonus2Peca": "Maestria de Anomalia",
+    "valorBonus2Peca": 8.0,
+    "descricao2Peca": "+8% Maestria de Anomalia",
+    "tipoBonus4Peca": "Proficiência de Anomalia",
+    "valorBonus4Peca": 45.0,
+    "descricao4Peca": "+45 Proficiência de Anomalia por 8s quando o time usa EX Especial; +25% Dano de Éter se o portador não for quem usou — simplificação"
+  },
+  {
+    "nome": "Shining Aria",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Éter",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 25.0,
+    "descricao4Peca": "+25% de DMG com inimigo Estuporado por 18s; +36 Proficiência de Anomalia contínuo (não representado) — simplificação"
+  },
+  {
+    "nome": "Notes From the Chained",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Gelo",
+    "tipoBonus4Peca": "Dano Elemental",
+    "valorBonus4Peca": 16.0,
+    "descricao4Peca": "+16% Dano de Anomalia/Disorder de todos os atributos por 30s ao aplicar Congelar — simplificação (exclusivo pra Promeia atualmente)"
+  },
+  {
+    "nome": "The Sky Ablaze",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Éter",
+    "tipoBonus4Peca": "Dano Crítico",
+    "valorBonus4Peca": 30.0,
+    "descricao4Peca": "+30% Dano Crítico (Agentes de Éter); +10% ATQ por 30s ao usar EX/Definitiva — simplificação"
+  },
+  {
+    "nome": "Wuthering Salon",
+    "tipoBonus2Peca": "Dano Elemental",
+    "valorBonus2Peca": 10.0,
+    "descricao2Peca": "+10% Dano de Vento",
+    "tipoBonus4Peca": "Proficiência de Anomalia",
+    "valorBonus4Peca": 25.0,
+    "descricao4Peca": "+25 Proficiência de Anomalia por 40s ao usar EX (até 2 pilhas); +18% DMG por 40s ao aplicar Windswept — simplificação (exclusivo pra Velina atualmente)"
+  },
+  {
+    "nome": "Feathered Fate",
+    "tipoBonus2Peca": "Proficiência de Anomalia",
+    "valorBonus2Peca": 30.0,
+    "descricao2Peca": "+30 Proficiência de Anomalia",
+    "tipoBonus4Peca": "Proficiência de Anomalia",
+    "valorBonus4Peca": 50.0,
+    "descricao4Peca": "+50 Proficiência de Anomalia ao entrar em campo; +15% Dano de Anomalia de Atributo se o portador for Lumiflux — simplificação (exclusivo pra Remielle atualmente)"
+  }
+]

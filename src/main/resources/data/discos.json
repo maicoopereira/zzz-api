@@ -1,0 +1,98 @@
+[
+  {
+    "chave": "mediano-pos1", "nomeConjunto": "Woodpecker Electro", "posicao": 1, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "PV", "valorStatusPrincipal": 2200.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 1 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 2.4, "upgrades": 0 },
+    "subStatus3": { "tipo": "Dano Crítico", "valor": 4.8, "upgrades": 1 },
+    "subStatus4": { "tipo": "Perfuração", "valor": 9.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos1", "nomeConjunto": "Puffer Electro", "posicao": 1, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "PV", "valorStatusPrincipal": 2200.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 6.0, "upgrades": 2 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 4.8, "upgrades": 2 },
+    "subStatus3": { "tipo": "Dano Crítico", "valor": 4.8, "upgrades": 1 },
+    "subStatus4": { "tipo": "ATQ", "valor": 19.0, "upgrades": 0 }
+  },
+  {
+    "chave": "mediano-pos2", "nomeConjunto": "Woodpecker Electro", "posicao": 2, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "ATQ%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "PV%", "valor": 3.0, "upgrades": 0 },
+    "subStatus2": { "tipo": "DEF%", "valor": 3.0, "upgrades": 0 },
+    "subStatus3": { "tipo": "Taxa Crítica", "valor": 2.4, "upgrades": 0 },
+    "subStatus4": { "tipo": "Impacto", "valor": 6.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos2", "nomeConjunto": "Puffer Electro", "posicao": 2, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "ATQ%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "Taxa Crítica", "valor": 7.2, "upgrades": 3 },
+    "subStatus2": { "tipo": "Dano Crítico", "valor": 9.6, "upgrades": 2 },
+    "subStatus3": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "Perfuração", "valor": 9.0, "upgrades": 0 }
+  },
+  {
+    "chave": "mediano-pos3", "nomeConjunto": "Woodpecker Electro", "posicao": 3, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "DEF%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "ATQ", "valor": 19.0, "upgrades": 0 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 2.4, "upgrades": 0 },
+    "subStatus3": { "tipo": "Dano Crítico", "valor": 4.8, "upgrades": 1 },
+    "subStatus4": { "tipo": "PV%", "valor": 3.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos3", "nomeConjunto": "Puffer Electro", "posicao": 3, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "DEF%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 6.0, "upgrades": 2 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 4.8, "upgrades": 2 },
+    "subStatus3": { "tipo": "Dano Crítico", "valor": 9.6, "upgrades": 2 },
+    "subStatus4": { "tipo": "ATQ", "valor": 19.0, "upgrades": 0 }
+  },
+  {
+    "chave": "mediano-pos4", "nomeConjunto": "Woodpecker Electro", "posicao": 4, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "Taxa Crítica", "valorStatusPrincipal": 12.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 0 },
+    "subStatus2": { "tipo": "Dano Crítico", "valor": 4.8, "upgrades": 1 },
+    "subStatus3": { "tipo": "PV%", "valor": 3.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "Impacto", "valor": 6.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos4", "nomeConjunto": "Puffer Electro", "posicao": 4, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "Dano Crítico", "valorStatusPrincipal": 24.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 6.0, "upgrades": 2 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 4.8, "upgrades": 2 },
+    "subStatus3": { "tipo": "ATQ", "valor": 19.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "Perfuração", "valor": 9.0, "upgrades": 0 }
+  },
+  {
+    "chave": "mediano-pos5", "nomeConjunto": "Woodpecker Electro", "posicao": 5, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "Dano Elemental", "valorStatusPrincipal": 18.0,
+    "subStatus1": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 0 },
+    "subStatus2": { "tipo": "Taxa Crítica", "valor": 2.4, "upgrades": 0 },
+    "subStatus3": { "tipo": "PV%", "valor": 3.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "DEF%", "valor": 3.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos5", "nomeConjunto": "Puffer Electro", "posicao": 5, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "Dano Elemental", "valorStatusPrincipal": 18.0,
+    "subStatus1": { "tipo": "Taxa Crítica", "valor": 7.2, "upgrades": 3 },
+    "subStatus2": { "tipo": "Dano Crítico", "valor": 9.6, "upgrades": 2 },
+    "subStatus3": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "ATQ", "valor": 19.0, "upgrades": 0 }
+  },
+  {
+    "chave": "mediano-pos6", "nomeConjunto": "Woodpecker Electro", "posicao": 6, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "ATQ%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "PV%", "valor": 3.0, "upgrades": 0 },
+    "subStatus2": { "tipo": "DEF%", "valor": 3.0, "upgrades": 0 },
+    "subStatus3": { "tipo": "Taxa Crítica", "valor": 2.4, "upgrades": 0 },
+    "subStatus4": { "tipo": "Impacto", "valor": 6.0, "upgrades": 0 }
+  },
+  {
+    "chave": "melhor-pos6", "nomeConjunto": "Puffer Electro", "posicao": 6, "rankDisco": "S", "nivel": 15,
+    "tipoStatusPrincipal": "ATQ%", "valorStatusPrincipal": 30.0,
+    "subStatus1": { "tipo": "Taxa Crítica", "valor": 4.8, "upgrades": 2 },
+    "subStatus2": { "tipo": "Dano Crítico", "valor": 9.6, "upgrades": 2 },
+    "subStatus3": { "tipo": "ATQ%", "valor": 3.0, "upgrades": 0 },
+    "subStatus4": { "tipo": "Perfuração", "valor": 9.0, "upgrades": 0 }
+  }
+]

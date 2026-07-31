@@ -36,6 +36,16 @@ public class CalculadoraStatusService {
     }
 
     public CalculoAgenteDTO calcularStatusFinal(Agente agente) {
+        return calcularStatusFinal(agente, 0.0);
+    }
+
+    /**
+     * Igual a calcularStatusFinal(Agente), mas soma bonusDanoElementalExtra ao bônus
+     * elemental do equipamento antes de calcular o dano — usado pela sinergia de
+     * equipe (ressonância elemental) para entrar corretamente na fórmula em vez de
+     * multiplicar o resultado final por fora.
+     */
+    public CalculoAgenteDTO calcularStatusFinal(Agente agente, double bonusDanoElementalExtra) {
         CalculoAgenteDTO dto = new CalculoAgenteDTO();
         dto.setNome(agente.getNome());
         dto.setNivelAtual(agente.getNivel());
@@ -60,6 +70,7 @@ public class CalculadoraStatusService {
             // 2. Dano esperado real, considerando os Discos/Motor-W atualmente equipados
             Map<String, ConjuntoDisco> dicionarioConjuntos = equipamentoStatsService.carregarDicionarioConjuntos();
             StatusAgregadoDTO statusAgregado = equipamentoStatsService.agregar(discosEquipadosDe(agente), agente.getMotorW(), dicionarioConjuntos);
+            statusAgregado.setBonusDanoElemental(statusAgregado.getBonusDanoElemental() + bonusDanoElementalExtra);
             dto.setDanoEsperadoPorHabilidade(calcularDanoPorHabilidade(agente, base, statusAgregado, multiplicadores));
         }
 
